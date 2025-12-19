@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter-Strike 2 - Играй бесплатно</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: white;
+            background-color: #1a1a2e;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        header {
+            background-color: #0f3460;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e94560;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav li {
+            margin-left: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #e94560;
+        }
+
+        section {
+            padding: 100px 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        #hero {
+            background: linear-gradient(to right, #0f3460, #16213e);
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero-title span {
+            color: #e94560;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: #ccc;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #e94560;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #d43f57;
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid #e94560;
+        }
+
+        #features {
+            background-color: #16213e;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .feature {
+            background-color: #1a1a2e;
+            padding: 30px;
+            border-radius: 10px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .feature i {
+            font-size: 40px;
+            color: #e94560;
+            margin-bottom: 20px;
+        }
+
+        .feature h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        #maps {
+            background-color: #0f3460;
+        }
+
+        .maps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .map {
+            width: 250px;
+            height: 200px;
+            background-color: #16213e;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .map-img {
+            width: 100%;
+            height: 70%;
+            background-color: #333;
+        }
+
+        .map-info {
+            padding: 15px;
+        }
+
+        .map-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        #weapons {
+            background-color: #16213e;
+        }
+
+        .weapons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .weapon {
+            background-color: #0f3460;
+            padding: 20px;
+            border-radius: 10px;
+            width: 200px;
+            text-align: center;
+        }
+
+        .weapon i {
+            font-size: 40px;
+            color: #e94560;
+            margin-bottom: 15px;
+        }
+
+        .weapon-name {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        #download {
+            background-color: #0f3460;
+            text-align: center;
+        }
+
+        .platforms {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .platform {
+            background-color: #16213e;
+            padding: 30px;
+            border-radius: 10px;
+            width: 200px;
+        }
+
+        .platform i {
+            font-size: 50px;
+            color: #e94560;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            background-color: #1a1a2e;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 24px;
+        }
+
+        .social-links a:hover {
+            color: #e94560;
+        }
+
+        .copyright {
+            color: #ccc;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 36px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .feature, .map, .weapon, .platform {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-crosshairs"></i>CS2
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#hero">Главная</a></li>
+                    <li><a href="#features">Особенности</a></li>
+                    <li><a href="#maps">Карты</a></li>
+                    <li><a href="#weapons">Оружие</a></li>
+                    <li><a href="#download">Скачать</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="container">
+            <h1 class="hero-title">COUNTER-STRIKE <span>2</span></h1>
+            <p class="hero-subtitle">Бесплатный тактический шутер №1 в мире</p>
+            <div>
+                <a href="#download" class="btn">Играть бесплатно</a>
+                <a href="#features" class="btn btn-secondary">Узнать больше</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="features">
+        <div class="container">
+            <h2 class="section-title">Новые возможности</h2>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Source 2</h3>
+                    <p>Новый движок с улучшенной графикой и физикой</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-network-wired"></i>
+                    <h3>Обновленный неткод</h3>
+                    <p>Более точные и плавные действия в игре</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-smog"></i>
+                    <h3>Динамичные дымы</h3>
+                    <p>Дымы реагируют на взрывы и выстрелы</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="maps">
+        <div class="container">
+            <h2 class="section-title">Популярные карты</h2>
+            <div class="maps">
+                <div class="map">
+                    <div class="map-img"></div>
+                    <div class="map-info">
+                        <div class="map-name">Dust II</div>
+                        <div>Самая популярная карта</div>
+                    </div>
+                </div>
+                <div class="map">
+                    <div class="map-img"></div>
+                    <div class="map-info">
+                        <div class="map-name">Mirage</div>
+                        <div>Тактическая игра</div>
+                    </div>
+                </div>
+                <div class="map">
+                    <div class="map-img"></div>
+                    <div class="map-info">
+                        <div class="map-name">Inferno</div>
+                        <div>Ближний бой</div>
+                    </div>
+                </div>
+                <div class="map">
+                    <div class="map-img"></div>
+                    <div class="map-info">
+                        <div class="map-name">Nuke</div>
+                        <div>Двухуровневая карта</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="weapons">
+        <div class="container">
+            <h2 class="section-title">Оружие</h2>
+            <div class="weapons">
+                <div class="weapon">
+                    <i class="fas fa-gun"></i>
+                    <div class="weapon-name">AK-47</div>
+                    <div>$2700</div>
+                </div>
+                <div class="weapon">
+                    <i class="fas fa-gun"></i>
+                    <div class="weapon-name">M4A4</div>
+                    <div>$3100</div>
+                </div>
+                <div class="weapon">
+                    <i class="fas fa-gun"></i>
+                    <div class="weapon-name">AWP</div>
+                    <div>$4750</div>
+                </div>
+                <div class="weapon">
+                    <i class="fas fa-gun"></i>
+                    <div class="weapon-name">Desert Eagle</div>
+                    <div>$700</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="download">
+        <div class="container">
+            <h2 class="section-title">Скачать игру</h2>
+            <p class="hero-subtitle">Начните играть прямо сейчас. Бесплатно!</p>
+            
+            <div class="platforms">
+                <div class="platform">
+                    <i class="fab fa-windows"></i>
+                    <h3>Windows</h3>
+                    <p>10/11 64-bit</p>
+                </div>
+                
+                <div class="platform">
+                    <i class="fab fa-linux"></i>
+                    <h3>Linux</h3>
+                    <p>Ubuntu 20.04+</p>
+                </div>
+                
+                <div class="platform">
+                    <i class="fab fa-steam"></i>
+                    <h3>Steam</h3>
+                    <p>Steam Deck</p>
+                </div>
+            </div>
+            
+            <a href="#" class="btn">Скачать через Steam</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-crosshairs"></i>COUNTER-STRIKE 2
+            </div>
+            
+            <div class="social-links">
+                <a href="#"><i class="fab fa-steam"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-discord"></i></a>
+            </div>
+            
+            <div class="copyright">
+                © 2023 Valve Corporation. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
